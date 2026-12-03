@@ -1,8 +1,8 @@
 package kz.iitu.spring_lab_1.web;
 
 import java.math.BigDecimal;
-import kz.iitu.spring_lab_1.domain.Account;
 import kz.iitu.spring_lab_1.domain.AppUserRepository;
+import kz.iitu.spring_lab_1.dto.AccountDto;
 import kz.iitu.spring_lab_1.exception.AccountNotFoundException;
 import kz.iitu.spring_lab_1.service.AccountService;
 import org.junit.jupiter.api.Test;
@@ -38,7 +38,7 @@ class AccountControllerTest {
     @WithMockUser(roles = "USER")
     void existingAccountReturnsItsJsonOwner() throws Exception {
         given(accountService.byId(1L))
-                .willReturn(new Account("Alice", new BigDecimal("1000.00"), "ACTIVE"));
+                .willReturn(new AccountDto(1L, "Alice", new BigDecimal("1000.00"), "ACTIVE"));
 
         mockMvc.perform(get("/api/accounts/1").with(user("user").roles("USER")))
                 .andExpect(status().isOk())

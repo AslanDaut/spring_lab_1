@@ -25,8 +25,13 @@ public class SecurityConfiguration {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/login", "/error", "/css/**").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/caches", "/actuator/caches/**",
+                                "/actuator/metrics", "/actuator/metrics/**").permitAll()
+                        // Keep the public slow route only on the lab branch for the load-test demo.
+                        .requestMatchers("/api/lab13/**", "/api/slow").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/accounts/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/accounts/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/accounts/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/books/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/books/**").hasRole("ADMIN")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
@@ -62,8 +67,6 @@ public class SecurityConfiguration {
         return args -> {
             String userHash = encoder.encode("user123");
             String adminHash = encoder.encode("admin123");
-            System.out.println("REAL USER HASH:  " + userHash);
-            System.out.println("REAL ADMIN HASH: " + adminHash);
 
             repo.findByUsername("user").ifPresent(u -> {
                 u.setPasswordHash(userHash);

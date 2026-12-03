@@ -1,0 +1,11 @@
+server:
+  tomcat:
+    threads:
+      max: 20
+
+spring:
+  threads:
+    virtual:
+      enabled: true
+  main:
+    keep-alive: true
