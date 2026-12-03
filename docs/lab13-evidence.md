@@ -17,6 +17,7 @@ Environment: macOS 27.0.0, Apple Silicon, 8 CPU cores, Eclipse Temurin Java 25.0
 
 - The `accounts` Caffeine cache is visible at `GET /actuator/caches`; cache hit/miss counters are available at `/actuator/metrics/cache.gets`.
 - The first `GET /api/accounts/1` issues a SQL `SELECT`; a repeated GET is served from Caffeine without another account-table SELECT. `PUT /api/accounts/1` changes the owner and evicts that key; the next GET issues a new SELECT. Transfers evict both source and destination keys.
+- A clean live run produced one miss after the first GET, one hit after the repeated GET, and a second miss after the update; the total was three cache lookups. The SQL log showed the initial SELECT, no SELECT for the repeated GET, then the update's SELECT/UPDATE and a fresh SELECT after eviction.
 - `GET /api/lab13/async/13` returned in 0.021 s while the confirmation ran on `async-1`. The self-invocation demonstration, `/api/lab13/async/self/13`, took 2.013 s and logged the same `http-nio-8080-exec-*` caller thread, showing that `this.loanConfirmed(...)` bypasses the async proxy.
 - The scheduler logs the blocked-account count on `sched-1` every 30 seconds. The demo database contained no blocked accounts, so the actual result was `0 blocked accounts`.
 
